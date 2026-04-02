@@ -3,7 +3,7 @@
  * Plugin Name: Apex SEO
  * Plugin URI:  https://github.com/adamheckle0-cmyk/apex-seo-plugin
  * Description: Exposes Elementor page data via the WordPress REST API for external apps (e.g. Next.js). Supports reading, updating, and creating Elementor pages programmatically with cache management.
- * Version:     2.5.0
+ * Version:     2.5.1
  * Author:      Your Name
  * License:     GPL-2.0+
  * Text Domain: apex-seo
@@ -11,9 +11,10 @@
  *
  * == Changelog ==
  *
- * = 2.5.0 =
+ * = 2.5.1 =
  * - Cookie consent: full-screen blocking modal overlay — users must accept/reject before accessing the site
  * - Cookie consent: Google Fonts selector for banner typography
+ * - Cookie consent: improved modal styling, centred layout, scroll lock
  * - Auto-updates via GitHub Releases (WordPress 5.8+ Update URI pattern)
  *
  * = 2.4.1 =
@@ -59,7 +60,7 @@ if ( ! defined( 'ABSPATH' ) ) {
     exit;
 }
 
-define( 'ECA_VERSION',     '2.5.0' );
+define( 'ECA_VERSION',     '2.5.1' );
 define( 'ECA_PLUGIN_DIR',  plugin_dir_path( __FILE__ ) );
 define( 'ECA_PLUGIN_FILE', __FILE__ );
 
