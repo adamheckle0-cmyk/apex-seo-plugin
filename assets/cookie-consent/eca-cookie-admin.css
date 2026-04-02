@@ -1,0 +1,91 @@
+/**
+ * Apex SEO Cookie Consent — Admin Styles
+ */
+
+.eca-cc-wrap {
+  max-width: 900px;
+}
+
+.eca-cc-card {
+  background: #fff;
+  border: 1px solid #ccd0d4;
+  border-radius: 4px;
+  padding: 20px;
+  margin-bottom: 20px;
+}
+
+.eca-cc-card h2 {
+  margin-top: 0;
+  font-size: 16px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 12px;
+}
+
+.eca-cc-card h3 {
+  margin-top: 16px;
+  font-size: 14px;
+}
+
+.eca-cc-card h3 code {
+  font-weight: 400;
+  color: #666;
+}
+
+/* Repeater rows */
+.eca-repeater-row {
+  background: #f9f9f9;
+  border: 1px solid #e0e0e0;
+  border-radius: 3px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.eca-repeater-fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.eca-repeater-fields input.small-text {
+  width: 120px;
+}
+
+.eca-repeater-fields select {
+  min-width: 140px;
+}
+
+.eca-repeater-row textarea {
+  margin-bottom: 8px;
+}
+
+.eca-remove-row {
+  color: #a00;
+}
+
+.eca-remove-row:hover {
+  color: #dc3232;
+}
+
+/* Script category sections */
+.eca-script-category {
+  margin-bottom: 16px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #eee;
+}
+
+.eca-script-category:last-child {
+  border-bottom: none;
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+/* Consent log table */
+.eca-cc-card .widefat code {
+  font-size: 12px;
+  background: #f0f0f0;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
