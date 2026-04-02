@@ -15,7 +15,7 @@
  *   - Tag releases as  v2.4.0  (semver with leading "v").
  *   - Attach a zip named  apex-seo.zip  as a release asset.
  *   - Zip must contain the plugin folder at root:
- *       elementor-content-api/elementor-content-api.php
+ *       apex-seo/apex-seo.php
  *   - Release body is shown as changelog in the WordPress "View Details" popup.
  */
 
@@ -36,7 +36,7 @@ class ECA_Updater {
     const TRANSIENT    = 'eca_update_cache';
 
     /** WordPress plugin file slug (folder/main-file.php). */
-    const PLUGIN_SLUG  = 'elementor-content-api/elementor-content-api.php';
+    const PLUGIN_SLUG  = 'apex-seo/apex-seo.php';
 
     // -------------------------------------------------------------------------
     // Bootstrap
@@ -175,7 +175,7 @@ class ECA_Updater {
         }
 
         $obj                = new stdClass();
-        $obj->slug          = 'elementor-content-api';
+        $obj->slug          = 'apex-seo';
         $obj->plugin        = self::PLUGIN_SLUG;
         $obj->new_version   = $remote_version;
         $obj->url           = $release->html_url;
@@ -202,7 +202,7 @@ class ECA_Updater {
         if ( 'plugin_information' !== $action ) {
             return $result;
         }
-        if ( ! isset( $args->slug ) || 'elementor-content-api' !== $args->slug ) {
+        if ( ! isset( $args->slug ) || 'apex-seo' !== $args->slug ) {
             return $result;
         }
 
@@ -216,7 +216,7 @@ class ECA_Updater {
 
         $info                = new stdClass();
         $info->name          = 'Apex SEO';
-        $info->slug          = 'elementor-content-api';
+        $info->slug          = 'apex-seo';
         $info->version       = $remote_version;
         $info->author        = '<a href="https://github.com/' . esc_attr( self::GITHUB_OWNER ) . '">Your Name</a>';
         $info->homepage      = 'https://github.com/' . self::GITHUB_OWNER . '/' . self::GITHUB_REPO;
@@ -237,7 +237,7 @@ class ECA_Updater {
      * Renames the extracted plugin folder to match the plugin slug.
      *
      * GitHub zips extract as "owner-repo-{sha}/" or "repo-tag/".
-     * WordPress requires the folder to be "elementor-content-api/".
+     * WordPress requires the folder to be "apex-seo/".
      *
      * @param  string      $source         Path to the extracted source folder.
      * @param  string      $remote_source  Path to the temp working directory.
@@ -252,7 +252,7 @@ class ECA_Updater {
 
         global $wp_filesystem;
 
-        $correct_dir = trailingslashit( $remote_source ) . 'elementor-content-api/';
+        $correct_dir = trailingslashit( $remote_source ) . 'apex-seo/';
 
         if ( $source === $correct_dir ) {
             return $source;

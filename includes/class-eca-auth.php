@@ -23,6 +23,7 @@ class ECA_Auth {
         add_action( 'admin_post_eca_generate_key',   [ __CLASS__, 'handle_generate_key' ] );
         add_action( 'admin_post_eca_revoke_key',     [ __CLASS__, 'handle_revoke_key' ] );
         add_action( 'admin_post_eca_download_plugin', [ __CLASS__, 'handle_download_plugin' ] );
+        add_action( 'admin_post_eca_save_ga_id',     [ __CLASS__, 'handle_save_ga_id' ] );
         add_action( 'admin_enqueue_scripts',         [ __CLASS__, 'enqueue_admin_styles' ] );
     }
 
@@ -258,6 +259,35 @@ class ECA_Auth {
 
             </div><!-- .eca-grid -->
 
+            <!-- Google Analytics -->
+            <?php
+            $ga_id            = get_option( 'eca_ga_measurement_id', '' );
+            $consent_settings = get_option( 'eca_cookie_settings', [] );
+            $consent_active   = ! empty( $consent_settings['enabled'] );
+            ?>
+            <div class="eca-card eca-full-width" style="margin-bottom: 20px;">
+                <h2>Google Analytics</h2>
+                <p>Enter your GA4 Measurement ID to automatically inject the tracking script on this site.</p>
+
+                <?php if ( isset( $_GET['ga_saved'] ) ) : ?>
+                    <div class="notice notice-success inline" style="margin: 0 0 12px;"><p><?php echo esc_html( $ga_id ? 'Google Analytics ID saved.' : 'Google Analytics tracking removed.' ); ?></p></div>
+                <?php endif; ?>
+
+                <?php if ( $consent_active ) : ?>
+                    <p style="background:#f0f6fc;border-left:3px solid #72aee6;padding:8px 12px;margin-bottom:12px;font-size:13px;">
+                        <strong>Cookie consent is active.</strong> GA will only fire after the visitor accepts the analytics category in the consent banner.
+                    </p>
+                <?php endif; ?>
+
+                <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
+                    <?php wp_nonce_field( 'eca_save_ga_id' ); ?>
+                    <input type="hidden" name="action" value="eca_save_ga_id">
+                    <label for="eca-ga-id">Measurement ID</label>
+                    <input type="text" id="eca-ga-id" name="ga_id" value="<?php echo esc_attr( $ga_id ); ?>" placeholder="G-XXXXXXXXXX" class="regular-text">
+                    <button type="submit" class="button button-primary" style="margin-top:8px;">Save</button>
+                </form>
+            </div>
+
             <!-- Plugin Updates -->
             <div class="eca-card eca-full-width eca-updates-card">
                 <h2>Plugin Updates</h2>
@@ -305,6 +335,22 @@ class ECA_Auth {
 
         </div><!-- .eca-wrap -->
         <?php
+    }
+
+    public static function handle_save_ga_id() {
+        if (
+            ! current_user_can( 'manage_options' ) ||
+            ! check_admin_referer( 'eca_save_ga_id' )
+        ) {
+            wp_die( 'Unauthorized', 403 );
+        }
+        $ga_id = isset( $_POST['ga_id'] ) ? sanitize_text_field( $_POST['ga_id'] ) : '';
+        if ( ! empty( $ga_id ) && ! preg_match( '/^G-[A-Z0-9]+$/i', $ga_id ) ) {
+            wp_die( 'Invalid GA4 Measurement ID. Expected format: G-XXXXXXXXXX', 400 );
+        }
+        update_option( 'eca_ga_measurement_id', $ga_id );
+        wp_redirect( add_query_arg( [ 'page' => 'eca-settings', 'ga_saved' => '1' ], admin_url( 'options-general.php' ) ) );
+        exit;
     }
 
     private static function admin_css() {

@@ -14,14 +14,14 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ECA_REST_Controller {
 
-    const NAMESPACE = 'eca/v1';
+    const API_NAMESPACE = 'eca/v1';
 
     public static function init() {
         add_action( 'rest_api_init', [ __CLASS__, 'register_routes' ] );
     }
 
     public static function register_routes() {
-        $ns = self::NAMESPACE;
+        $ns = self::API_NAMESPACE;
 
         // ── Pages ──────────────────────────────────────────────────────────
 
